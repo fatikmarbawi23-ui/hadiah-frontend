@@ -1,0 +1,273 @@
+:root {
+  --bg-1: #000000;
+  --bg-2: #07101f;
+  --bg-3: #0a2530;
+  --bg-4: #06231c;
+  --border: rgba(255, 255, 255, 0.1);
+  --text: #e8eef5;
+  --muted: #8fa0b3;
+  --accent: #4fd1c5;
+  --warn: #b70b0b;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--text);
+  background: linear-gradient(160deg, var(--bg-1) 0%, var(--bg-2) 40%, var(--bg-3) 75%, var(--bg-4) 100%);
+}
+
+.card {
+  width: min(100%, 360px);
+  padding: 28px 22px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.04);
+  text-align: center;
+}
+
+h1 {
+  margin: 0 0 6px;
+  font-size: 1.4rem;
+}
+
+.sub {
+  margin: 0 0 20px;
+  color: var(--muted);
+}
+
+input,
+button {
+  width: 100%;
+  padding: 14px;
+  border-radius: 12px;
+  font-size: 16px;
+}
+
+input {
+  border: 1px solid var(--border);
+  background: rgba(0, 0, 0, 0.45);
+  color: var(--text);
+}
+
+input:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+button {
+  margin-top: 12px;
+  border: 0;
+  color: #fff;
+  font-weight: 600;
+  background: linear-gradient(135deg, #1b6b73, #0f3d4a);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+#gate-message {
+  min-height: 1.4em;
+  margin: 14px 0 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+#gate-message.is-error {
+  color: var(--warn);
+}
+
+#gate-message.is-info {
+  color: var(--accent);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+#gift {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+#folder-back,
+#folder {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 170px;
+  height: 128px;
+  margin: -64px 0 0 -85px;
+}
+
+#folder-back {
+  z-index: 1;
+  border-radius: 10px 16px 16px 16px;
+  background: rgba(79, 209, 197, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+#folder-back::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: -14px;
+  width: 62px;
+  height: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-bottom: 0;
+  border-radius: 8px 8px 0 0;
+  background: rgba(79, 209, 197, 0.1);
+}
+
+#stage {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+#folder-front {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 3;
+  pointer-events: none;
+  width: 170px;
+  height: 100px;
+  margin: -36px 0 0 -85px;
+  border-radius: 6px 6px 16px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(79, 209, 197, 0.07));
+}
+
+#folder {
+  z-index: 4;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#folder:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+#gift-message {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  margin: 0;
+  padding: 0 24px;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 28px);
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.item {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: #0a1620;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+  pointer-events: auto;
+  touch-action: manipulation;
+  will-change: transform;
+}
+
+.item-body {
+  width: 100%;
+  height: 100%;
+}
+
+.item-body.item-tile {
+  display: grid;
+  place-items: center;
+  padding: 6px;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.item img,
+.item video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  -webkit-user-drag: none;
+}
+
+.item.is-viewing img,
+.item.is-viewing video {
+  object-fit: contain;
+  background: #000;
+}
+
+.item-download {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 10px;
+  color: var(--text);
+  background: rgba(0, 0, 0, 0.65);
+}
+
+.item-download svg {
+  display: block;
+  pointer-events: none;
+}
+
+#viewer-close {
+  position: absolute;
+  z-index: 7;
+  left: 12px;
+  top: calc(env(safe-area-inset-top, 0px) + 12px);
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 1.1rem;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(0, 0, 0, 0.65);
+}
