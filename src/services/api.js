@@ -1,5 +1,5 @@
 // Ganti dengan alamat backend Render-mu setelah dideploy (tanpa "/" di akhir).
-const API_URL = "https://headed-brussels-feisty.ngrok-free.dev";
+const API_URL = "https://hadiah-worker.fatikmarbawi23.workers.dev";
 const TIMEOUT_MS = 90000; // server gratisan bisa butuh waktu untuk bangun
 
 let token = null; // hanya di memori, hilang saat tab ditutup
